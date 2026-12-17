@@ -60,24 +60,25 @@ export default function HeroSection() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         textRef.current?.children || [],
-        { y: 26, opacity: 0 },
+        { y: 18, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.75,
-          stagger: 0.1,
-          ease: 'power3.out',
+          duration: 0.55,
+          stagger: 0.07,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
         }
       );
 
       gsap.fromTo(
         imageRef.current,
-        { scale: 1.04, opacity: 0.8 },
+        { opacity: 0.85 },
         {
-          scale: 1,
           opacity: 1,
-          duration: 1.1,
+          duration: 0.65,
           ease: 'power2.out',
+          clearProps: 'opacity',
         }
       );
     }, heroRef);
@@ -104,6 +105,8 @@ export default function HeroSection() {
           <img
             src={slide.image}
             alt={slide.imageAlt}
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-[78%_15%] lg:object-right-top"
             style={{
               WebkitMaskImage:

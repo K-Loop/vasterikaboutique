@@ -32,9 +32,9 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-all duration-300 ${
+      className={`sticky top-0 z-40 transition-shadow duration-300 ${
         scrolled
-          ? 'bg-[#FFFCF9]/95 backdrop-blur-md shadow-[0_6px_24px_rgba(74,16,35,0.08)] border-b border-[#F9DAD7]/70'
+          ? 'bg-[#FFFCF9] shadow-[0_6px_24px_rgba(74,16,35,0.08)] border-b border-[#F9DAD7]/70'
           : 'bg-[#FFFCF9] border-b border-[#F9DAD7]/50'
       }`}
     >

@@ -8,6 +8,7 @@ import { categories } from '../data/products';
 import { SectionHeading } from './FloralDecorations';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ limitCallbacks: true, ignoreMobileResize: true });
 
 const categoryIcons = {
   sarees: Sparkles,
@@ -28,12 +29,13 @@ export default function CategorySection() {
         {
           y: 0,
           opacity: 1,
-          duration: 0.7,
-          stagger: 0.12,
-          ease: 'power3.out',
+          duration: 0.45,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 82%',
+            start: 'top 86%',
             once: true,
           },
         }
@@ -67,6 +69,7 @@ export default function CategorySection() {
                     alt={`${cat.name} collection at Vastrika Boutique`}
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="bg-[#F9DAD7]/85 group-hover:bg-[#F9DAD7] transition-colors px-4 py-3 flex items-center justify-center gap-2 text-[#4A1023]">

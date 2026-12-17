@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { StoreProvider, useStore } from './context/StoreContext';
@@ -8,11 +8,12 @@ import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import SearchOverlay from './components/SearchOverlay';
 import HomePage from './pages/HomePage';
-import CategoryPage from './pages/CategoryPage';
-import ProductDetailPage from './pages/ProductDetailPage';
-import WishlistPage from './pages/WishlistPage';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
+
+const CategoryPage = lazy(() => import('./pages/CategoryPage'));
+const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'));
+const WishlistPage = lazy(() => import('./pages/WishlistPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -53,20 +54,22 @@ function AppShell() {
       <ToastBanner />
 
       <div className="flex-1">
-        <AnimatePresence mode="wait">
-          <Routes location={location} key={location.pathname}>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/sarees" element={<CategoryPage categoryId="sarees" />} />
-            <Route path="/kurtis" element={<CategoryPage categoryId="kurtis" />} />
-            <Route path="/handbags" element={<CategoryPage categoryId="handbags" />} />
-            <Route path="/nightwear" element={<CategoryPage categoryId="nightwear" />} />
-            <Route path="/product/:id" element={<ProductDetailPage />} />
-            <Route path="/wishlist" element={<WishlistPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<HomePage />} />
-          </Routes>
-        </AnimatePresence>
+        <Suspense fallback={<div className="min-h-[60vh]" />}>
+          <AnimatePresence mode="wait">
+            <Routes location={location} key={location.pathname}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/sarees" element={<CategoryPage categoryId="sarees" />} />
+              <Route path="/kurtis" element={<CategoryPage categoryId="kurtis" />} />
+              <Route path="/handbags" element={<CategoryPage categoryId="handbags" />} />
+              <Route path="/nightwear" element={<CategoryPage categoryId="nightwear" />} />
+              <Route path="/product/:id" element={<ProductDetailPage />} />
+              <Route path="/wishlist" element={<WishlistPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="*" element={<HomePage />} />
+            </Routes>
+          </AnimatePresence>
+        </Suspense>
       </div>
 
       <Footer />

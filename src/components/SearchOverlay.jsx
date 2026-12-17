@@ -32,7 +32,7 @@ export default function SearchOverlay() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsSearchOpen(false)}
-            className="fixed inset-0 z-50 bg-[#2B1218]/45 backdrop-blur-xs"
+            className="fixed inset-0 z-50 bg-[#2B1218]/45"
           />
 
           <motion.div

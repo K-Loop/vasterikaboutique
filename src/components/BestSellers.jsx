@@ -22,12 +22,13 @@ export default function BestSellers() {
         {
           y: 0,
           opacity: 1,
-          duration: 0.7,
-          stagger: 0.1,
-          ease: 'power3.out',
+          duration: 0.45,
+          stagger: 0.07,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 82%',
+            start: 'top 86%',
             once: true,
           },
         }

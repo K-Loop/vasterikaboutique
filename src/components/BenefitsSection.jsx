@@ -23,11 +23,12 @@ export default function BenefitsSection() {
         {
           y: 0,
           opacity: 1,
-          duration: 0.65,
+          duration: 0.45,
           ease: 'power2.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: stripRef.current,
-            start: 'top 88%',
+            start: 'top 90%',
             once: true,
           },
         }

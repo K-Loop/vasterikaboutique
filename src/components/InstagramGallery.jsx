@@ -21,12 +21,13 @@ export default function InstagramGallery() {
         {
           scale: 1,
           opacity: 1,
-          duration: 0.6,
-          stagger: 0.08,
+          duration: 0.45,
+          stagger: 0.05,
           ease: 'power2.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 84%',
+            start: 'top 86%',
             once: true,
           },
         }
@@ -58,6 +59,7 @@ export default function InstagramGallery() {
               alt={post.alt}
               className="w-full h-full object-cover object-top group-hover:scale-108 transition-transform duration-500 ease-out"
               loading="lazy"
+              decoding="async"
             />
             <div className="absolute inset-0 bg-[#4A1023]/0 group-hover:bg-[#4A1023]/30 transition-colors flex items-center justify-center">
               <InstagramIcon className="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
