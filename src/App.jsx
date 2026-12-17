@@ -44,7 +44,7 @@ function AppShell() {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF8F2] text-[#2B1218]">
+    <div className="min-h-screen flex flex-col bg-[#FFF8F2] text-[#2B1218] overflow-x-clip">
       <ScrollToTop />
       <AnnouncementBar />
       <Navbar />
