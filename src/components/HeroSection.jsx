@@ -93,35 +93,35 @@ export default function HeroSection() {
   return (
     <section
       ref={heroRef}
-      className="relative w-full overflow-hidden bg-gradient-to-r from-[#FCEAE8] via-[#FBE3E0] to-[#F7ECE6]"
+      className="relative w-full overflow-hidden bg-gradient-to-r from-[#FCEAE8] via-[#FCE6E3] to-[#F5E7E0]"
     >
-      {/* Full-bleed Hero Container (no 1440px edge seam on wide screens) */}
-      <div className="relative w-full min-h-[460px] sm:min-h-[520px] lg:min-h-[560px] flex flex-col lg:flex-row items-center">
-        {/* Right-side model photography spanning full width cleanly */}
+      <div className="relative max-w-[1440px] mx-auto min-h-[460px] sm:min-h-[520px] lg:min-h-[550px] flex flex-col lg:flex-row items-center">
+        {/* Right-side model photography at natural proportion (no zoom/crop) */}
         <div
           ref={imageRef}
-          className="relative lg:absolute lg:inset-0 w-full h-[340px] sm:h-[420px] lg:h-full order-2 lg:order-none overflow-hidden"
+          className="relative lg:absolute lg:right-0 lg:top-0 lg:bottom-0 w-full lg:w-[64%] h-[340px] sm:h-[420px] lg:h-full order-2 lg:order-none overflow-hidden"
         >
           <img
             src={slide.image}
             alt={slide.imageAlt}
-            className="w-full h-full object-cover object-[72%_18%] sm:object-[75%_15%] lg:object-right-top"
-          />
-          {/* Crisp left-only gradient so text is readable while keeping the model 100% vibrant and un-faded */}
-          <div
-            className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#FCEAE8] via-[#FCEAE8]/80 via-28% to-transparent to-48%"
-            aria-hidden="true"
+            className="w-full h-full object-cover object-[78%_15%] lg:object-right-top"
+            style={{
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent 0%, black 26%, black 94%, transparent 100%)',
+              maskImage:
+                'linear-gradient(to right, transparent 0%, black 26%, black 94%, transparent 100%)',
+            }}
           />
         </div>
 
         {/* Left decorative botanical florals */}
-        <div className="hidden sm:block absolute left-0 bottom-0 top-0 z-10 pointer-events-none flex items-end">
+        <div className="hidden sm:flex absolute left-0 bottom-0 top-0 z-10 pointer-events-none items-end">
           <HeroBotanicalLeft />
         </div>
 
         {/* Left side Hero Copy */}
-        <div className="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 py-10 sm:py-14 lg:py-16 flex flex-col items-center lg:items-start text-center order-1 lg:order-none">
-          <div ref={textRef} className="flex flex-col items-center max-w-xl lg:ml-6">
+        <div className="relative z-20 w-full lg:w-[50%] px-6 sm:px-12 lg:pl-20 lg:pr-6 py-10 sm:py-14 lg:py-16 flex flex-col items-center text-center order-1 lg:order-none">
+          <div ref={textRef} className="flex flex-col items-center max-w-xl">
             <p className="font-script text-3xl sm:text-4xl md:text-[42px] text-[#7A3544] leading-tight">
               {slide.script}
             </p>
